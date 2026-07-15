@@ -1,0 +1,32 @@
+name: Daily Market Brief
+
+on:
+  schedule:
+    # 06:30 UTC, Monday-Friday. GitHub Actions cron is always UTC and never
+    # auto-adjusts for daylight saving time - edit the two numbers below
+    # ("minute hour") to change the send time. See the README for details.
+    - cron: "30 6 * * 1-5"
+  # Lets you trigger a run manually from the Actions tab, for testing.
+  workflow_dispatch: {}
+
+jobs:
+  send-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily brief
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python run_daily_brief.py
