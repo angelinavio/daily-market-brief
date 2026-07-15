@@ -223,7 +223,3 @@ By default, `ENABLE_MARKET_DATA = False` and the brief is written from news head
 ## License
 
 MIT — see [LICENSE](LICENSE). Use, modify, and share freely.
-
-## What's not included
-
-A web dashboard for browsing past briefs and chatting about individual stories is a natural next step, but isn't part of this template — this repo focuses on the email pipeline running reliably first.
