@@ -47,7 +47,6 @@ send_email.py  ---->  Gmail SMTP -- delivers to your inbox
 
 **Why GitHub Actions and not something else?** This needs to run automatically, unattended, on a schedule — nobody has to be at a computer or have an app open. GitHub Actions gives every GitHub account a free scheduler + free compute (2,000 minutes/month on private repos, more on public ones) that can run arbitrary code on a cron schedule. No server to pay for or maintain.
 
-**Could this be a "Claude Skill" instead?** No — Skills are reference instructions Claude reads *during a conversation* to know how to do something; they don't have their own scheduler or compute, and nothing runs unless someone is actively chatting with Claude. This project needs to fire on its own every weekday morning with nobody watching, which is a fundamentally different kind of thing (an autonomous scheduled job, not a conversational aid).
 
 ---
 
