@@ -36,9 +36,13 @@ SECTOR_KEYWORDS = {
 # --- Your watchlist tickers ---
 # Replace with whatever tickers you actually want to follow.
 # "symbol" is what's displayed in the email.
-# "data_symbol" is reserved for a future live-price feature (see
-# ENABLE_MARKET_DATA below) - leave it matching "symbol" for ordinary
-# stock tickers, or set to None to skip price lookups for that item.
+# "data_symbol" is what's looked up for live prices (see ENABLE_MARKET_DATA
+# below) - leave it matching "symbol" for ordinary stock tickers, or set to
+# None to skip price lookups for that item (it's still used for news
+# matching). If you track an index/CFD-style symbol that isn't a plain
+# stock ticker, point data_symbol at the closest liquid ETF instead (e.g.
+# "SPY" for the S&P 500) - Finnhub's free tier doesn't support raw index
+# symbols like "^GSPC".
 WATCHLIST = [
     {"symbol": "AAPL", "data_symbol": "AAPL"},
     {"symbol": "MSFT", "data_symbol": "MSFT"},
@@ -48,9 +52,12 @@ WATCHLIST = [
 
 # --- Major indices always shown in "Market Pulse" ---
 # Only used if you enable live market data (see ENABLE_MARKET_DATA below).
+# These track SPY/QQQ (liquid ETFs that follow the S&P 500 / Nasdaq-100)
+# rather than the raw index symbols, since Finnhub's free tier doesn't
+# support ^GSPC/^NDX directly - close enough for a daily directional read.
 INDICES = [
-    {"symbol": "S&P 500", "data_symbol": "^GSPC"},
-    {"symbol": "Nasdaq", "data_symbol": "^NDX"},
+    {"symbol": "S&P 500", "data_symbol": "SPY"},
+    {"symbol": "Nasdaq", "data_symbol": "QQQ"},
 ]
 
 # --- Free public RSS feeds, tagged by rough category ---
@@ -92,8 +99,10 @@ CRON_UTC_TIME = "06:30"  # example: 06:30 UTC
 
 # --- Market data (optional, off by default) ---
 # Set to True once you've signed up for a free Finnhub API key and added
-# FINNHUB_API_KEY to your .env file. Until then, the brief runs on news
-# headlines only, which works perfectly well on its own.
+# FINNHUB_API_KEY to your .env file. This adds real prices to the Market
+# Pulse and watchlist sections, plus a small chart of today's % moves.
+# Until then, the brief runs on news headlines only, which works
+# perfectly well on its own.
 ENABLE_MARKET_DATA = False
 
 # --- Claude API ---

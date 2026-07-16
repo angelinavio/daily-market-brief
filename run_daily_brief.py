@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from build_brief import generate_brief
+from chart import generate_market_chart
 from render import render_html, render_plaintext
 from send_email import send_email
 
@@ -60,16 +61,24 @@ def send_failure_alert(error: Exception) -> None:
 def main():
     try:
         log_line("Starting run: generating today's brief...")
-        brief_data, usage = generate_brief()
+        brief_data, market_data, usage = generate_brief()
+
+        chart_bytes = generate_market_chart(market_data)
+        inline_images = {"market-chart": chart_bytes} if chart_bytes else None
 
         text_body = render_plaintext(brief_data)
-        html_body = render_html(brief_data)
+        html_body = render_html(brief_data, has_chart=bool(chart_bytes))
 
         today = datetime.now(timezone.utc).strftime("%a, %b %d %Y")
         subject = f"Market Brief - {today}"
 
         log_line("Sending email...")
-        send_email(subject=subject, text_body=text_body, html_body=html_body)
+        send_email(
+            subject=subject,
+            text_body=text_body,
+            html_body=html_body,
+            inline_images=inline_images,
+        )
 
         log_line(
             f"Done. Sent '{subject}'. "
