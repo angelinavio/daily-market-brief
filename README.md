@@ -1,6 +1,6 @@
 # Daily Market Brief
 
-If you want financial market news like an FT newsletter without an FT subscription, this project is for you. Every weekday morning it emails you an AI-written market brief covering your chosen sectors, in a clean editorial newsletter style. It also includes personalized ticker tracking for your own portfolio/watchlist, with live prices and a small chart of the day's moves, and gathers its news from a range of authentic public sources (MarketWatch, Yahoo Finance, CNBC, TechCrunch, BBC, OilPrice, and any others you add).
+An automated morning market brief, delivered to your inbox every weekday. It pulls headlines from public RSS sources (MarketWatch, Yahoo Finance, CNBC, TechCrunch, BBC, OilPrice, and any others you add), has Claude write them up in a clean editorial newsletter style organized around your chosen sectors, and adds live prices plus a small chart of the day's moves for your own watchlist via Finnhub.
 
 No coding experience needed. No server to rent — it runs free on GitHub Actions. Setup takes about 15-20 minutes.
 
